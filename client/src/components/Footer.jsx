@@ -4,7 +4,7 @@ import { FaGithub, FaFacebook, FaLinkedin } from 'react-icons/fa';
 
 const Footer = () => {
   return (
-    <footer className='border border-t-8 border-teal-500 mt-auto absolute bottom-0 w-full'>
+    <footer className='border border-t-8 border-teal-500 mt-auto  w-full'>
       <div className='w-[90vw] mx-auto'>
         <div className='flex flex-row justify-between my-10'>
           <div className='flex gap-9 justify-between ml-10'>

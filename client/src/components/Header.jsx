@@ -1,6 +1,6 @@
 // In your Header.js file
 
-import React, { useState} from 'react';
+import React, { useEffect, useState} from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { toggleTheme } from '../utils/redux/slice/themeSlice';
@@ -18,8 +18,13 @@ const Header = () => {
 
   console.log(theme); // Check the current theme in the console
 
-
-
+    // const handleClickOutside=(event)=>{
+    //   if(showMenu && !event.target.closest('.navbar-menu')){
+    //     setshowMenu(!showMenu)
+    //   }
+    // }
+    // document.body.addEventListener("click",handleClickOutside)
+// console.log(showMenu)
   return (
     <header >
       <div className={` flex flex-row justify-between items-center py-3 ${theme==="dark"? "bg-[#D69667]":"bg-[#2C3E50]"} md:px-10 dark:text-white fixed w-full `}>
@@ -47,7 +52,8 @@ const Header = () => {
           </div>
         </div>
       </div>
-      <div className={`w-[300px] ${theme==="light"? "bg-[#f9f9f9]":"text-white bg-[#333333]"} ${showMenu ? "" : "hidden"} fixed top-20 left-0  min-h-screen md:hidden`}>
+      <div className={`navbar-menu w-[300px] ${theme==="light"? "bg-[#f9f9f9]":"text-white bg-[#333333]"} ${showMenu ? "" : "hidden"} fixed top-20 left-0  min-h-screen md:hidden`}>
+
         <ul className='flex flex-col gap-5 text-[1.1rem] py-5 px-3 '>
           <li className='hover:bg-[#d5bdac] px-5 py-3'><Link to="/">Home</Link></li>
           <li className='hover:bg-[#d5bdac] px-5 py-3'><Link to="/about">About</Link></li>
