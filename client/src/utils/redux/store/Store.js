@@ -3,9 +3,12 @@ import { persistStore, persistReducer } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 
 import { themeReducer } from "../slice/themeSlice";
+import { useReducer } from "react";
+import { userReducer } from "../slice/userReducer";
 
 const rootreducers = combineReducers({
   theme: themeReducer,
+  user: userReducer,
 });
 
 const persistConfig = {
