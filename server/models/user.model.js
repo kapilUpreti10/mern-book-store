@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import validator from "validator";
+import bcrypt from "bcryptjs";
 
 const userSchema = new mongoose.Schema(
   {
@@ -46,6 +47,15 @@ const userSchema = new mongoose.Schema(
     timestamps: true, // this will give us createdAt and updatedAt timestamps
   }
 );
+userSchema.pre("save", async function (next) {
+  if (!this.isModified("password")) return next();
+  this.password = await bcrypt.hash(this.password, 12);
+  this.confirmPassword = undefined;
+});
+
+userSchema.methods.checkPassword = async function (password, hashedPassword) {
+  return await bcrypt.compare(password, hashedPassword);
+};
 
 const User = mongoose.model("User", userSchema, "users");
 export default User;
